@@ -1,0 +1,14 @@
+# Local PostgreSQL loader (Python 3.13)
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+
+# Notebook imports. The original Colab runtime did not record a lockfile.
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+lightgbm
+catboost
+
+# google.colab is supplied by Colab. Airflow and pendulum run in Docker.

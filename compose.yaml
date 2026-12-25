@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: olist-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: olist
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - olist_pgdata:/var/lib/postgresql/data
+  airflow:
+    image: apache/airflow:3.4.0
+    container_name: olist-airflow
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGHOST: postgres
+      PGPORT: "5432"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - airflow_home:/opt/airflow
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/olist/data:ro
+      - ./load_data.py:/opt/olist/load_data.py:ro
+
+volumes:
+  olist_pgdata:
+  airflow_home:
