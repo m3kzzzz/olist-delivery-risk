@@ -41,6 +41,8 @@ This diagram uses task states and timestamps from a recorded manual run of [olis
 
 The [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) contains nine CSVs covering orders, customers, items, payments, reviews, products, sellers, geolocation and category translations. The repository excludes the source data and generated exports.
 
+**Attribution and reuse.** Olist and its contributors publish the dataset on Kaggle under [Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). For this noncommercial portfolio, I cleaned and joined the records, aggregated sales and shipping data, derived delay labels and generated historical risk scores. The resulting data adaptations, including the tables, charts and Power BI screenshots shared here, are distributed under the same license. Some screenshots show anonymized order and seller IDs. When sharing or adapting these materials, credit Olist and the contributors, link to the source and license, identify changes, keep use noncommercial and license adaptations under the same terms. This independent analysis has no affiliation with or endorsement from Olist.
+
 The order is the unit of prediction. An order can have several items and several payments. Joining those tables directly would multiply rows and inflate totals. The notebook aggregates each separately before joining them to orders, preserving **99,441 orders with zero duplicate order IDs**.
 
 - Parse order timestamps, mark missing categories as `Unknown` and treat nonpositive product weights as missing.
@@ -176,6 +178,8 @@ Get-Content -Raw sql/02_data_validation.sql | docker compose exec -T postgres ps
 Compare the counts with the warehouse table above. Expect zero exceptions for unmatched orders, duplicate item keys and inconsistent risk records.
 
 ## Limitations and next steps
+
+The model is a retrospective experiment. It has not been deployed for live scoring or tested in a prospective intervention. The reported lift measures how concentrated late deliveries were in a historical review queue. It does not estimate how many delays a team could prevent.
 
 - Test AP fell substantially from validation. Evaluate multiple rolling windows, monitor regional recall and check probability calibration before operational use.
 - The training population excludes canceled and undelivered orders. Straight-line distance is a proxy for the actual logistics route.
