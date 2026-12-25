@@ -29,7 +29,13 @@ flowchart LR
     P -->|CSV version| B
 ```
 
-The notebook handles analysis, training, scoring and CSV export interactively. The Airflow DAG orchestrates ingestion and validation of existing files. A successful manual run is recorded locally. Power BI refresh is a separate step.
+The notebook handles analysis, training, scoring and CSV export interactively. The Airflow DAG orchestrates ingestion and validation of existing files. Power BI refresh is a separate step.
+
+### Airflow pipeline
+
+![Manual Airflow run with all three tasks successful: validate_source, load_data and validate_database](docs/images/airflow-pipeline.svg)
+
+This diagram uses task states and timestamps from a recorded manual run of [olist_pipeline](dags/olist_pipeline.py). The loader can skip complete tables, so the elapsed time includes checks and does not measure a full reload. The final task checks row counts. The [additional SQL checks](sql/02_data_validation.sql) run separately.
 
 ## Dataset and integration
 

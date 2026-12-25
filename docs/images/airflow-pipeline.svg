@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">olist_pipeline · Airflow manual run</title>
+  <desc id="desc">On 25 December 2026, all three tasks succeeded in sequence. Durations are calculated from Airflow task timestamps.</desc>
+  <rect width="1000" height="270" rx="16" fill="#102438"/>
+  <g font-family="Arial, sans-serif">
+    <text x="32" y="43" fill="#ffffff" font-size="24" font-weight="bold">olist_pipeline</text>
+    <text x="968" y="42" fill="#bcd3e8" text-anchor="end" font-size="17">Manual run   ·   25 Dec 2026   ·   15:57 UTC</text>
+    <path d="M315 150h42m-10-8 10 8-10 8m293-8h42m-10-8 10 8-10 8" fill="none" stroke="#92bfdc" stroke-width="3"/>
+    <g fill="#f6fbff">
+      <rect x="30" y="74" width="280" height="157" rx="10"/>
+      <rect x="360" y="74" width="280" height="157" rx="10"/>
+      <rect x="690" y="74" width="280" height="157" rx="10"/>
+    </g>
+    <g fill="#087452" font-size="15" font-weight="bold">
+      <text x="50" y="105">01  ·  SUCCESS</text>
+      <text x="380" y="105">02  ·  SUCCESS</text>
+      <text x="710" y="105">03  ·  SUCCESS</text>
+    </g>
+    <g font-family="monospace" font-size="21" font-weight="bold" fill="#102438">
+      <text x="50" y="140">validate_source</text>
+      <text x="380" y="140">load_data</text>
+      <text x="710" y="140">validate_database</text>
+    </g>
+    <g font-size="17" fill="#34516a">
+      <text x="50" y="170">Count raw and processed CSVs</text>
+      <text x="380" y="170">Run the PostgreSQL loader</text>
+      <text x="710" y="170">Check analytics row counts</text>
+      <text x="50" y="207">3.96 s</text>
+      <text x="380" y="207">16.19 s</text>
+      <text x="710" y="207">0.10 s</text>
+    </g>
+  </g>
+</svg>
